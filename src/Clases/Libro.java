@@ -31,4 +31,8 @@ public class Libro implements Comparable<Libro>{
     public String getTitulo() {
         return titulo;
     }
+
+    public Integer getISBN() {
+        return ISBN;
+    }
 }
