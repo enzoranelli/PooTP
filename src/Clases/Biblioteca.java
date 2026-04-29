@@ -23,6 +23,19 @@ public class Biblioteca {
         System.out.println("Libro agregado");
 
     }
+    public void eliminarLibro(){
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Ingrese el ISBN del libro:");
+        Integer ISBN = Integer.parseInt(scanner.next());
+        Libro libro = new Libro();
+        libro=buscarLibro(ISBN);
+        if(libro.getISBN()!=-1){
+            libros.remove(libro);
+        }else{
+            System.out.println("El libro ingresado no existe");
+        }
+
+    }
     public Libro buscarLibro(Integer ISBN){
         for(Libro libro:libros){
             if(Objects.equals(ISBN, libro.getISBN())){
@@ -30,5 +43,9 @@ public class Biblioteca {
             }
         }
         return new Libro("Null",-1,0,"Null");
+    }
+
+    public List<Libro> getLibros() {
+        return libros;
     }
 }

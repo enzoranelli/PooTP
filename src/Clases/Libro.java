@@ -13,7 +13,7 @@ public class Libro implements Comparable<Libro>{
         this.anioPublicacion = anioPublicacion;
         this.autor = autor;
     }
-
+    public Libro(){}
     @Override
     public String toString() {
         return "Titulo: "+titulo+" Autor: "+autor+" Año: "+anioPublicacion+" ISBN: "+ISBN;
