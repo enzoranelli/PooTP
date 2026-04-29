@@ -1,10 +1,12 @@
 package Clases;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Scanner;
+import Comparators.AnioComparator;
+import Comparators.TituloComparator;
+
+import java.util.*;
+
 public class Biblioteca {
+
     private List<Libro> libros = new ArrayList<>();
 
     public Biblioteca(){}
@@ -31,6 +33,7 @@ public class Biblioteca {
         libro=buscarLibro(ISBN);
         if(libro.getISBN()!=-1){
             libros.remove(libro);
+            System.out.println("Libro eliminado");
         }else{
             System.out.println("El libro ingresado no existe");
         }
@@ -44,8 +47,23 @@ public class Biblioteca {
         }
         return new Libro("Null",-1,0,"Null");
     }
-
-    public List<Libro> getLibros() {
-        return libros;
+    public  void listarLibrosPorTitulo(){
+        Collections.sort(libros, new TituloComparator());
+        for (Libro libro:libros){
+            System.out.println(libro);
+        }
     }
+    public void listarLibrosPorAnio(){
+        Collections.sort(libros, new AnioComparator());
+        for (Libro libro:libros){
+            System.out.println(libro);
+        }
+    }
+    public void listarLibrosPorISBN(){
+        Collections.sort(libros);
+        for (Libro libro:libros){
+            System.out.println(libro);
+        }
+    }
+
 }
